@@ -21,13 +21,49 @@ A private markets API built with Express, TypeScript, Drizzle ORM, and PostgreSQ
 
 ## Quick Start
 
-### 1. Install Dependencies
+### Installation
 
+#### Install Dependencies
 ```bash
 npm install
 ```
+### Local Development (Dev Server with Hot Reloading)
 
-### 2. Setup Environment
+#### 1. Setup Environment
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+#### 2. Start with Docker Compose
+
+Start PostgreSQL for local development and push migrations:
+
+```bash
+docker compose up -d
+npx drizzle-kit push
+```
+
+#### 3. Run Tests
+
+Run tests:
+
+```bash
+npm run test:run
+```
+
+#### 4. Run Dev Server
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+### Productionised Setup (Running in Docker)
+Generate and run database migrations:
+#### 1. Setup Environment
 
 Copy the example environment file:
 
@@ -35,35 +71,23 @@ Copy the example environment file:
 cp .env.example .env
 ```
 
-### 3. Start with Docker Compose
+Change `NODE_ENV` to `production`
 
-Start PostgreSQL for local development:
+#### 2. Start with Docker Compose
+
+Start PostgreSQL and API with Docker Compose and push migrations:
 
 ```bash
-npm run docker:up
+docker compose --profile local up -d
+npx drizzle-kit push
 ```
 
-This will start PostgreSQL on port 5432.
+#### 3. Seed Data
 
-Or, to run both PostgreSQL and the API in Docker:
-
-```bash
-docker-compose --profile local up
-```
-
-### 4. Run Migrations
-
-Generate and run database migrations:
+Seed data:
 
 ```bash
-npm run migrate
-```
-
-Or separately:
-
-```bash
-npm run migrate:generate  # Generate migration files
-npm run migrate           # Run migrations
+npm run seed
 ```
 
 ### 5. Access the API
@@ -99,39 +123,6 @@ The raw OpenAPI specification can be accessed at `http://localhost:3000/openapi.
 
 - `GET /docs` - Interactive Swagger UI documentation
 - `GET /openapi.json` - OpenAPI 3.1 specification (JSON format)
-
-## Development
-
-### Running Locally (without Docker)
-
-1. Start PostgreSQL locally or via Docker:
-
-```bash
-docker run -d \
-  -p 5432:5432 \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=postgres \
-  -e POSTGRES_DB=titanbay_investments \
-  postgres:16-alpine
-```
-
-2. Update `.env` with your database connection:
-
-```
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/titanbay_investments
-```
-
-3. Run migrations:
-
-```bash
-npm run migrate
-```
-
-4. Start the development server:
-
-```bash
-npm run dev
-```
 
 ### Building for Production
 
@@ -170,12 +161,10 @@ Tests use the same PostgreSQL database as development. The database is automatic
 ## Docker Commands
 
 ```bash
-npm run docker:up                    # Start PostgreSQL only
+docker compose up -d                    # Start PostgreSQL only in detached mode
 docker-compose --profile local up    # Start PostgreSQL + API in Docker
 docker-compose --profile local up -d # Start in detached mode
-npm run docker:down                  # Stop all containers
-npm run docker:build                 # Rebuild containers
-npm run docker:logs                  # View container logs
+docker compose down                  # Stop all containers
 ```
 
 ### Docker Profiles
