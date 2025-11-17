@@ -99,6 +99,12 @@ This project uses `express-zod-api` which provides:
 
 Endpoints are defined in `src/endpoints/` and registered in `src/routing.ts`.
 
+**API Documentation:**
+- Interactive Swagger UI is available at `/docs`
+- OpenAPI 3.1 specification is served at `/openapi.json`
+- Documentation is automatically generated from endpoint definitions using the `Documentation` class
+- The documentation is configured in `src/index.ts` using the `beforeRouting` option
+
 ### Database Schema
 
 **Tables:**

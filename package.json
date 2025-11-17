@@ -36,6 +36,11 @@
     "private-markets"
   ],
   "dependencies": {
+    "@types/express": "^5.0.5",
+    "@types/http-errors": "^2.0.5",
+    "@types/node": "^22.19.1",
+    "@types/pg": "^8.15.6",
+    "@types/swagger-ui-express": "^4.1.8",
     "dotenv": "^16.4.7",
     "drizzle-orm": "^0.44.7",
     "drizzle-zod": "^0.8.3",
@@ -43,14 +48,11 @@
     "express-zod-api": "^25.6.0",
     "http-errors": "^2.0.0",
     "pg": "^8.16.3",
+    "swagger-ui-express": "^5.0.1",
     "typescript": "^5.9.3",
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@types/express": "^5.0.5",
-    "@types/http-errors": "^2.0.5",
-    "@types/node": "^22.19.1",
-    "@types/pg": "^8.15.6",
     "@types/supertest": "^6.0.2",
     "drizzle-kit": "^0.31.7",
     "supertest": "^7.0.0",

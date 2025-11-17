@@ -11,6 +11,7 @@ A private markets API built with Express, TypeScript, Drizzle ORM, and PostgreSQ
 - **Docker & Docker Compose** for containerized deployment
 - **Vitest** for unit and integration testing
 - **ESM modules** for modern JavaScript
+- **Interactive API Documentation** with Swagger UI
 
 ## Prerequisites
 
@@ -69,6 +70,12 @@ npm run migrate           # Run migrations
 
 The API will be available at `http://localhost:3000`
 
+### 6. Explore API Documentation
+
+Interactive Swagger UI documentation is available at `http://localhost:3000/docs`
+
+The raw OpenAPI specification can be accessed at `http://localhost:3000/openapi.json`
+
 ## API Endpoints
 
 ### Funds
@@ -87,6 +94,11 @@ The API will be available at `http://localhost:3000`
 
 - `GET /funds/:fund_id/investments` - List all investments for a fund
 - `POST /funds/:fund_id/investments` - Create a new investment for a fund
+
+### Documentation
+
+- `GET /docs` - Interactive Swagger UI documentation
+- `GET /openapi.json` - OpenAPI 3.1 specification (JSON format)
 
 ## Development
 
