@@ -8,7 +8,7 @@ import {
   selectInvestmentSchema,
   insertInvestmentSchema,
 } from "../db/schema.js";
-import { eq, sum } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import {
   customResultHandler,
   createdResultHandler,
@@ -80,30 +80,6 @@ export const createInvestmentEndpoint = createdEndpointsFactory.build({
 
     if (!investor[0]) {
       throw createHttpError(400, "Investor not found");
-    }
-
-    // Validate investment amount doesn't exceed fund target size
-    if (input.amount_usd > fund[0].target_size_usd) {
-      throw createHttpError(
-        400,
-        `Investment amount ($${input.amount_usd.toLocaleString()}) exceeds fund target size ($${fund[0].target_size_usd.toLocaleString()})`,
-      );
-    }
-
-    // Validate total investments don't exceed fund target size
-    const existingInvestmentsResult = await db
-      .select({ total: sum(investments.amount_usd) })
-      .from(investments)
-      .where(eq(investments.fund_id, input.fund_id));
-
-    const totalExisting = Number(existingInvestmentsResult[0]?.total ?? 0);
-    const totalAfterInvestment = totalExisting + input.amount_usd;
-
-    if (totalAfterInvestment > fund[0].target_size_usd) {
-      throw createHttpError(
-        400,
-        `Total investments ($${totalAfterInvestment.toLocaleString()}) would exceed fund target size ($${fund[0].target_size_usd.toLocaleString()}). Current total: $${totalExisting.toLocaleString()}, Remaining: $${(fund[0].target_size_usd - totalExisting).toLocaleString()}`,
-      );
     }
 
     const [newInvestment] = await db
