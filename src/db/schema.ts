@@ -58,15 +58,10 @@ export const investments = pgTable("investments", {
   created_at: timestamp("created_at").notNull().defaultNow(),
 });
 
-// Helper to format USD amounts to 2 decimal places
-const formatUSD = (value: number) => parseFloat(value.toFixed(2));
-
 // Zod schemas using drizzle-zod
 export const insertFundSchema = createInsertSchema(funds);
 
-export const selectFundSchema = createSelectSchema(funds).extend({
-  target_size_usd: z.number().transform(formatUSD),
-});
+export const selectFundSchema = createSelectSchema(funds);
 
 export const updateFundSchema = createUpdateSchema(funds);
 
@@ -78,9 +73,7 @@ export const selectInvestorSchema = createSelectSchema(investors);
 
 export const insertInvestmentSchema = createInsertSchema(investments);
 
-export const selectInvestmentSchema = createSelectSchema(investments).extend({
-  amount_usd: z.number().transform(formatUSD),
-});
+export const selectInvestmentSchema = createSelectSchema(investments);
 
 // Types
 export type Fund = typeof funds.$inferSelect;
