@@ -84,7 +84,7 @@ async function main() {
         investment_date: new Date(
           2023,
           Math.floor(Math.random() * 12),
-          Math.floor(Math.random() * 28) + 1
+          Math.floor(Math.random() * 28) + 1,
         )
           .toISOString()
           .split("T")[0]!,
