@@ -55,10 +55,11 @@ npm run migrate         # Run migrations
 npm run migrate:generate # Generate migration files
 
 # Docker
-npm run docker:up       # Start PostgreSQL + dev server
-npm run docker:down     # Stop containers
-npm run docker:build    # Rebuild containers
-npm run docker:logs     # View logs
+npm run docker:up            # Start PostgreSQL only
+docker-compose --profile local up  # Start PostgreSQL + API in Docker
+npm run docker:down          # Stop containers
+npm run docker:build         # Rebuild containers
+npm run docker:logs          # View logs
 ```
 
 ## Project Structure
@@ -119,6 +120,7 @@ Zod schemas are auto-generated from Drizzle schema using `drizzle-zod`.
 - Tests run sequentially (`fileParallelism: false`) to avoid race conditions
 - Test setup clears and reinitializes database before each test suite
 - Test client (`test-client.ts`) provides typed API methods
+- Test files are excluded from production builds (see `tsconfig.json` exclude)
 
 ## Environment Variables
 
@@ -127,7 +129,16 @@ Required in `.env`:
 PORT=3000
 NODE_ENV=development
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/titanbay_investments
+
+# For Docker Compose
+DB_HOST=postgres
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=titanbay_investments
 ```
+
+**Docker Note**: When running in Docker, the docker-compose.yml overrides `DATABASE_URL` to use `postgres` as the hostname instead of `localhost` for container-to-container communication.
 
 ## Common Patterns
 

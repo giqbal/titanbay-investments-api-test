@@ -36,14 +36,19 @@ cp .env.example .env
 
 ### 3. Start with Docker Compose
 
-Start PostgreSQL and the API in development mode:
+Start PostgreSQL for local development:
 
 ```bash
 npm run docker:up
 ```
 
-This will:
-- Start PostgreSQL on port 5432
+This will start PostgreSQL on port 5432.
+
+Or, to run both PostgreSQL and the API in Docker:
+
+```bash
+docker-compose --profile local up
+```
 
 ### 4. Run Migrations
 
@@ -153,11 +158,20 @@ Tests use the same PostgreSQL database as development. The database is automatic
 ## Docker Commands
 
 ```bash
-npm run docker:up      # Start all containers
-npm run docker:down    # Stop all containers
-npm run docker:build   # Rebuild containers
-npm run docker:logs    # View container logs
+npm run docker:up                    # Start PostgreSQL only
+docker-compose --profile local up    # Start PostgreSQL + API in Docker
+docker-compose --profile local up -d # Start in detached mode
+npm run docker:down                  # Stop all containers
+npm run docker:build                 # Rebuild containers
+npm run docker:logs                  # View container logs
 ```
+
+### Docker Profiles
+
+The docker-compose.yml uses profiles to control which services start:
+
+- **No profile** (default): Only PostgreSQL starts - ideal for local development where you run the API with `npm run dev`
+- **`local` profile**: Both PostgreSQL and API start in Docker - ideal for testing the full containerized setup
 
 ## Project Structure
 
@@ -236,6 +250,8 @@ DB_USER=postgres
 DB_PASSWORD=postgres
 DB_NAME=titanbay_investments
 ```
+
+**Note**: When running the API in Docker (with `--profile local`), the `DATABASE_URL` is automatically overridden to use `postgres` as the hostname instead of `localhost` for container-to-container communication.
 
 ## TypeScript Configuration
 
