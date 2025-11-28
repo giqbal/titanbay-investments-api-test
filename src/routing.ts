@@ -14,6 +14,7 @@ import {
   listInvestmentsEndpoint,
   createInvestmentEndpoint,
 } from "./endpoints/investments.js";
+import { getFundAnalyticsEndpoint } from "./endpoints/analytics.js";
 
 export const routing: Routing = {
   funds: new DependsOnMethod({
@@ -24,6 +25,9 @@ export const routing: Routing = {
     ":fund_id": new DependsOnMethod({
       get: getFundEndpoint,
     }).nest({
+      analytics: new DependsOnMethod({
+        get: getFundAnalyticsEndpoint,
+      }),
       investments: new DependsOnMethod({
         get: listInvestmentsEndpoint,
         post: createInvestmentEndpoint,
